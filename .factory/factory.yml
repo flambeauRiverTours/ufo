@@ -1,0 +1,13 @@
+# Factory configuration for the ufo pilot. Sized for the 16 GB laptop host (decisions 13 and 36).
+harness_version: 0.1.x
+extends: defaults@v1
+
+scheduler:
+  gpu_slots: 1
+  cpu_slots: 1
+
+sandbox: {memory: 2g, tmp: 1g}
+
+toolchain:
+  test_runner: vitest
+  mutation_runner: stryker

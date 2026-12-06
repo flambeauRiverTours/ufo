@@ -1,0 +1,7 @@
+# Local factory state; never committed.
+runs/
+frozen/
+repomap/
+review-queue/
+cache/
+ledger.sqlite
