@@ -272,6 +272,8 @@ export function cleanDoubleSlashes(input = ""): string {
     .join("://");
 }
 
+export { cleanDoubleSlashes as collapseDoubleSlashes };
+
 /**
  * Ensures the URL or pathname starts with base.
  *
