@@ -404,8 +404,8 @@ export function getQuery<T extends ParsedQuery = ParsedQuery>(
  * @group utils
  */
 export function isEmptyURL(url: string) {
-  const trimmed = url.trim()
-  return !trimmed || trimmed === "/"
+  const trimmed = (url || "").trim();
+  return !trimmed || trimmed === "/";
 }
 
 /**
@@ -414,7 +414,7 @@ export function isEmptyURL(url: string) {
  * @group utils
  */
 export function isNonEmptyURL(url: string) {
-  return !isEmptyURL(url)
+  return !isEmptyURL(url);
 }
 
 /**

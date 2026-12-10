@@ -9,6 +9,11 @@ describe("isEmptyURL", () => {
     expect(isEmptyURL("\t\n\r ")).toBe(true);
   });
 
+  test("treats a missing url as empty", () => {
+    expect(isEmptyURL(undefined as unknown as string)).toBe(true);
+    expect(isNonEmptyURL(undefined as unknown as string)).toBe(false);
+  });
+
   test("treats whitespace around a single slash as empty", () => {
     expect(isEmptyURL(" / ")).toBe(true);
     expect(isEmptyURL("\t/\n")).toBe(true);
