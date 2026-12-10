@@ -398,12 +398,14 @@ export function getQuery<T extends ParsedQuery = ParsedQuery>(
 }
 
 /**
- * Checks if the input URL is empty or `/`.
+ * Checks if the input URL is empty, whitespace-only, or `/`
+ * (with optional surrounding whitespace).
  *
  * @group utils
  */
 export function isEmptyURL(url: string) {
-  return !url || url === "/";
+  const trimmed = url.trim()
+  return !trimmed || trimmed === "/"
 }
 
 /**
@@ -412,7 +414,7 @@ export function isEmptyURL(url: string) {
  * @group utils
  */
 export function isNonEmptyURL(url: string) {
-  return url && url !== "/";
+  return !isEmptyURL(url)
 }
 
 /**
